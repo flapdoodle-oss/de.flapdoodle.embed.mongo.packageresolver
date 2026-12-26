@@ -20,6 +20,10 @@ We use http://www.apache.org/licenses/LICENSE-2.0
 
 #### Unreleased
 
+- mongodb 9.0, 8.3.18, 8.2.12, 8.0.40, 7.0.50, packages for ubuntu 26.04, debian 13 and rhel 10
+- unknown linux distributions fall back to ubuntu 22.04 if there is no package for ubuntu 20.04
+- fix release candidates matching version ranges which start after them
+
 #### 5.0.0
 
 - upgrade to flapdoodle commons

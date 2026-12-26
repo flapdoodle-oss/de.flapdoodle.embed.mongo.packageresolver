@@ -63,6 +63,20 @@ class LinuxPackageFinderTest {
   }
 
   @Test
+  public void unknownDistributionUsesUbuntu2004IfThereIsAPackage() {
+    assertThat(linuxWith(CommonArchitecture.X86_64), "8.0.40")
+            .resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2004-{}.tgz");
+  }
+
+  @Test
+  public void unknownDistributionUsesUbuntu2204IfThereIsNoPackageForUbuntu2004() {
+    assertThat(linuxWith(CommonArchitecture.X86_64), "9.0.9")
+            .resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2204-{}.tgz");
+    assertThat(linuxWith(CommonArchitecture.ARM_64), "9.0.9")
+            .resolvesTo("/linux/mongodb-linux-aarch64-ubuntu2204-{}.tgz");
+  }
+
+  @Test
   public void resolveRedhatPackage() {
     assertThat(linuxWith(CommonArchitecture.X86_64)
             .withVersion(RedhatVersion.Redhat_7), "5.0.2")

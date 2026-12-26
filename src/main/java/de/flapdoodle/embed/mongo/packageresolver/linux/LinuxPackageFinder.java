@@ -35,6 +35,7 @@ import de.flapdoodle.os.linux.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -227,7 +228,8 @@ public class LinuxPackageFinder extends AbstractPackageFinder {
 
 	static class FallbackToUbuntuOrFailPackageFinder implements PackageFinder, HasExplanation {
 		private final UbuntuFallbackToOlderVersionPackageFinder ubuntuPackageFinder;
-		private final UbuntuVersion fallbackUbuntuVersion = UbuntuVersion.Ubuntu_20_04;
+		// oldest first, a newer version is only used if there is no package for the older one (mongodb 9.0 and up)
+		private final List<UbuntuVersion> fallbackUbuntuVersions = Arrays.asList(UbuntuVersion.Ubuntu_20_04, UbuntuVersion.Ubuntu_22_04);
 
 		public FallbackToUbuntuOrFailPackageFinder(UbuntuFallbackToOlderVersionPackageFinder ubuntuPackageFinder) {
 			this.ubuntuPackageFinder = ubuntuPackageFinder;
@@ -240,21 +242,23 @@ public class LinuxPackageFinder extends AbstractPackageFinder {
 				return Optional.empty();
 			}
 
-			Distribution ubuntuLTSFallback = Distribution.of(distribution.version(),
-				ImmutablePlatform.copyOf(distribution.platform())
-					.withVersion(fallbackUbuntuVersion));
+			for (UbuntuVersion fallbackUbuntuVersion : fallbackUbuntuVersions) {
+				Distribution ubuntuLTSFallback = Distribution.of(distribution.version(),
+					ImmutablePlatform.copyOf(distribution.platform())
+						.withVersion(fallbackUbuntuVersion));
 
-			LOGGER.warn("because there is no package for " + distribution + " we fall back to " + ubuntuLTSFallback);
-
-			Optional<Package> resolvedPackage = ubuntuPackageFinder.packageFor(ubuntuLTSFallback);
-			if (!resolvedPackage.isPresent()) {
-				throw new IllegalArgumentException("linux distribution not supported: " + distribution + "(with fallback to " + ubuntuLTSFallback + ")");
+				Optional<Package> resolvedPackage = ubuntuPackageFinder.packageFor(ubuntuLTSFallback);
+				if (resolvedPackage.isPresent()) {
+					LOGGER.warn("because there is no package for " + distribution + " we fall back to " + ubuntuLTSFallback);
+					return resolvedPackage;
+				}
 			}
-			return resolvedPackage;
+
+			throw new IllegalArgumentException("linux distribution not supported: " + distribution + "(with fallback to " + fallbackUbuntuVersions + ")");
 		}
 
 		@Override public String explain() {
-			return "fallback to "+fallbackUbuntuVersion+" using '"+ubuntuPackageFinder.label()+"'";
+			return "fallback to "+fallbackUbuntuVersions.stream().map(UbuntuVersion::name).collect(Collectors.joining(", "))+" using '"+ubuntuPackageFinder.label()+"'";
 		}
 	}
 }
