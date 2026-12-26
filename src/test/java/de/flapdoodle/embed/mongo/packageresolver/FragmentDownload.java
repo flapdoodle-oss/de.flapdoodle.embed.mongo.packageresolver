@@ -22,7 +22,7 @@ package de.flapdoodle.embed.mongo.packageresolver;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import org.jsoup.select.Elements;
+import org.jsoup.nodes.Element;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -59,8 +59,11 @@ public class FragmentDownload {
 
 		System.out.println("parse: "+tempFile);
 		Document parsed = Jsoup.parse(tempFile.toFile(), "UTF-8");
-		// <main class="w-max-700 p-h-15 m-auto">
-		Elements block = parsed.select("body main.w-max-700.p-h-15.m-auto");
+		// the class of <main> differs between the pages, but the innermost one always contains the versions
+		Element block = parsed.select("body main").last();
+		if (block == null) {
+			throw new RuntimeException("could not find <main> in " + url);
+		}
 
 		Files.write(destination, block.toString().getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 		System.out.println("done: "+destination);

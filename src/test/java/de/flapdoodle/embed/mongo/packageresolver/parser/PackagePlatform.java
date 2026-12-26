@@ -107,6 +107,8 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 			case "SUSE 12 x64":
 			case "SUSE 12 s390x":
 			case "SUSE 15 x64":
+			case "suse16 x64":
+			case "SUSE 16 x64":
 
 			case "RedHat / CentOS 5.5 x64":
 			case "RedHat / CentOS 6.7 s390x":
@@ -114,11 +116,13 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 			// Tools
 			case "RedHat / CentOS 8.3 s390x":
 			case "RedHat / CentOS 9 s390x":
+			case "RedHat / CentOS 10 s390x":
 				
 			// Tools
 			case "RedHat / CentOS 7.1 ppc64le":
 			case "RedHat / CentOS 8.1 ppc64le":
 			case "RedHat / CentOS 9 ppc64le":
+			case "RedHat / CentOS 10 ppc64le":
 
 			case "Debian 7.1 x64":
 			case "Debian 8.1 x64":
@@ -150,6 +154,7 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 			case "windows_x86_64 x64":
 			case "Windows Server 2008 R2+, without SSL x64":
 				return with(CommonOS.Windows, CPUType.X86, BitSize.B64);
+			case "windows_i686 i386":
 			case "windows_i686 undefined":
 				return with(CommonOS.Windows, CPUType.X86, BitSize.B32);
 			case "macOS ARM 64":
@@ -161,6 +166,7 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 				return with(CommonOS.Solaris, CPUType.X86, BitSize.B64);
 			case "Linux (legacy) x64":
 				return with(CommonOS.Linux, CPUType.X86, BitSize.B64);
+			case "Linux (legacy) i686":
 			case "Linux (legacy) undefined":
 				return with(CommonOS.Linux, CPUType.X86, BitSize.B32);
 			default:
@@ -179,6 +185,9 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 			case "debian12 x64":
 			case "Debian 12.0 x64":
 				return linux(DebianVersion.DEBIAN_12, CPUType.X86, BitSize.B64);
+			case "debian13 x64":
+			case "Debian 13.0 x64":
+				return linux(DebianVersion.DEBIAN_13, CPUType.X86, BitSize.B64);
 			default:
 				throw new IllegalArgumentException("could not parse "+name);
 		}
@@ -223,8 +232,12 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 			case "RedHat / CentOS 9.0 ARM 64":
 			case "RedHat / CentOS 9.3 ARM 64":
 				return linux(RedhatVersion.Redhat_9, CPUType.ARM, BitSize.B64);
+			case "rhel10 ARM 64":
+			case "RedHat / CentOS 10 ARM 64":
 			case "RedHat / CentOS 10.0 ARM 64":
 				return linux(RedhatVersion.Redhat_10, CPUType.ARM, BitSize.B64);
+			case "rhel10 x64":
+			case "RedHat / CentOS 10 x64":
 			case "RedHat / CentOS 10.0 x64":
 				return linux(RedhatVersion.Redhat_10, CPUType.X86, BitSize.B64);
 			default:
@@ -254,6 +267,12 @@ public abstract class PackagePlatform implements Comparable<PackagePlatform> {
 				return linux(UbuntuVersion.Ubuntu_24_04, CPUType.X86, BitSize.B64);
 			case "Ubuntu 24.04 ARM 64":
 				return linux(UbuntuVersion.Ubuntu_24_04, CPUType.ARM, BitSize.B64);
+			case "ubuntu2604 x64":
+			case "Ubuntu 26.04 x64":
+				return linux(UbuntuVersion.Ubuntu_26_04, CPUType.X86, BitSize.B64);
+			case "ubuntu2604 ARM 64":
+			case "Ubuntu 26.04 ARM 64":
+				return linux(UbuntuVersion.Ubuntu_26_04, CPUType.ARM, BitSize.B64);
 			default:
 				throw new IllegalArgumentException("could not parse "+name);
 		}
