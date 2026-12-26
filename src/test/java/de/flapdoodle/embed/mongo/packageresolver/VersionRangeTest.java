@@ -57,4 +57,18 @@ class VersionRangeTest {
     boolean result = range.match(Distribution.of(Version.of("4.0.26-rc3"), Platform.detect(CommonOS.list())));
     assertThat(result).isFalse();
   }
+
+  @Test
+  public void mustMatchVersionRangeIfBuildIsOnFirstVersion() {
+    VersionRange range = VersionRange.of("8.2.0", "8.2.7");
+    boolean result = range.match(Distribution.of(Version.of("8.2.0-rc0"), Platform.detect(CommonOS.list())));
+    assertThat(result).isTrue();
+  }
+
+  @Test
+  public void mustNotMatchVersionRangeIfBuildIsOlderThanFirstVersion() {
+    VersionRange range = VersionRange.of("9.0.7", "9.0.9");
+    boolean result = range.match(Distribution.of(Version.of("8.2.0-rc0"), Platform.detect(CommonOS.list())));
+    assertThat(result).isFalse();
+  }
 }

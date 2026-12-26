@@ -51,7 +51,9 @@ public abstract class VersionRange implements DistributionMatch {
   public boolean match(Version version) {
     NumericVersion asNumeric = NumericVersion.of(version.asInDownloadPath());
     if (asNumeric.build().isPresent()) {
-      return min().isOlderOrEqual(asNumeric) && max().isEqual(asNumeric) || nextPatchWithoutBuild(asNumeric).isOlderOrEqual(max());
+      NumericVersion nextPatch = nextPatchWithoutBuild(asNumeric);
+      return min().isOlderOrEqual(asNumeric) && max().isEqual(asNumeric)
+        || min().isOlderOrEqual(nextPatch) && nextPatch.isOlderOrEqual(max());
     }
     return min().isOlderOrEqual(asNumeric) && asNumeric.isOlderOrEqual(max());
   }

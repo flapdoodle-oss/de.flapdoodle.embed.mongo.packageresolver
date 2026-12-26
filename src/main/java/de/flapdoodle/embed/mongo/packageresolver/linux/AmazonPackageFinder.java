@@ -95,13 +95,30 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.ARM, AmazonVersion.AmazonLinux2023)
             .andThen(
                 DistributionMatch.any(
-                  VersionRange.of("8.3.0", "8.3.2"),
-                  VersionRange.of("8.2.9"),
+                  VersionRange.of("9.0.7", "9.0.9"),
+                  VersionRange.of("9.0.4"),
+                  VersionRange.of("9.0.2"),
+                  VersionRange.of("8.3.16", "8.3.18"),
+                  VersionRange.of("8.3.13"),
+                  VersionRange.of("8.3.11"),
+                  VersionRange.of("8.3.7", "8.3.9"),
+                  VersionRange.of("8.3.0", "8.3.4"),
+                  VersionRange.of("8.2.9", "8.2.12"),
                   VersionRange.of("8.2.0", "8.2.7"),
-                  VersionRange.of("8.0.23"),
+                  VersionRange.of("8.0.40"),
+                  VersionRange.of("8.0.37", "8.0.38"),
+                  VersionRange.of("8.0.34"),
+                  VersionRange.of("8.0.32"),
+                  VersionRange.of("8.0.28", "8.0.30"),
+                  VersionRange.of("8.0.23", "8.0.26"),
                   VersionRange.of("8.0.3", "8.0.21"),
                   VersionRange.of("8.0.0", "8.0.1"),
-                  VersionRange.of("7.0.34"),
+                  VersionRange.of("7.0.50"),
+                  VersionRange.of("7.0.48"),
+                  VersionRange.of("7.0.45"),
+                  VersionRange.of("7.0.43"),
+                  VersionRange.of("7.0.39", "7.0.41"),
+                  VersionRange.of("7.0.34", "7.0.37"),
                   VersionRange.of("7.0.28", "7.0.32"),
                   VersionRange.of("7.0.14", "7.0.26"),
                   VersionRange.of("7.0.11", "7.0.12"),
@@ -119,6 +136,9 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.ARM, AmazonVersion.AmazonLinux2023)
             .andThen(
                 DistributionMatch.any(
+                  ToolVersionRange.of("100.20.0", "100.20.1"),
+                  ToolVersionRange.of("100.19.0", "100.19.1"),
+                  ToolVersionRange.of("100.18.0"),
                   ToolVersionRange.of("100.17.0"),
                   ToolVersionRange.of("100.16.0", "100.16.1"),
                   ToolVersionRange.of("100.15.0"),
@@ -176,13 +196,30 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux2023)
             .andThen(
                 DistributionMatch.any(
-                  VersionRange.of("8.3.0", "8.3.2"),
-                  VersionRange.of("8.2.9"),
+                  VersionRange.of("9.0.7", "9.0.9"),
+                  VersionRange.of("9.0.4"),
+                  VersionRange.of("9.0.2"),
+                  VersionRange.of("8.3.16", "8.3.18"),
+                  VersionRange.of("8.3.13"),
+                  VersionRange.of("8.3.11"),
+                  VersionRange.of("8.3.7", "8.3.9"),
+                  VersionRange.of("8.3.0", "8.3.4"),
+                  VersionRange.of("8.2.9", "8.2.12"),
                   VersionRange.of("8.2.0", "8.2.7"),
-                  VersionRange.of("8.0.23"),
+                  VersionRange.of("8.0.40"),
+                  VersionRange.of("8.0.37", "8.0.38"),
+                  VersionRange.of("8.0.34"),
+                  VersionRange.of("8.0.32"),
+                  VersionRange.of("8.0.28", "8.0.30"),
+                  VersionRange.of("8.0.23", "8.0.26"),
                   VersionRange.of("8.0.3", "8.0.21"),
                   VersionRange.of("8.0.0", "8.0.1"),
-                  VersionRange.of("7.0.34"),
+                  VersionRange.of("7.0.50"),
+                  VersionRange.of("7.0.48"),
+                  VersionRange.of("7.0.45"),
+                  VersionRange.of("7.0.43"),
+                  VersionRange.of("7.0.39", "7.0.41"),
+                  VersionRange.of("7.0.34", "7.0.37"),
                   VersionRange.of("7.0.28", "7.0.32"),
                   VersionRange.of("7.0.14", "7.0.26"),
                   VersionRange.of("7.0.11", "7.0.12"),
@@ -200,6 +237,9 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux2023)
             .andThen(
                 DistributionMatch.any(
+                  ToolVersionRange.of("100.20.0", "100.20.1"),
+                  ToolVersionRange.of("100.19.0", "100.19.1"),
+                  ToolVersionRange.of("100.18.0"),
                   ToolVersionRange.of("100.17.0"),
                   ToolVersionRange.of("100.16.0", "100.16.1"),
                   ToolVersionRange.of("100.15.0"),
@@ -260,14 +300,19 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.ARM, AmazonVersion.AmazonLinux2)
             .andThen(
                 DistributionMatch.any(
-                  VersionRange.of("7.0.34"),
+                  VersionRange.of("7.0.50"),
+                  VersionRange.of("7.0.48"),
+                  VersionRange.of("7.0.45"),
+                  VersionRange.of("7.0.43"),
+                  VersionRange.of("7.0.39", "7.0.41"),
+                  VersionRange.of("7.0.34", "7.0.37"),
                   VersionRange.of("7.0.28", "7.0.32"),
                   VersionRange.of("7.0.14", "7.0.26"),
                   VersionRange.of("7.0.11", "7.0.12"),
                   VersionRange.of("7.0.0", "7.0.9"),
-                  VersionRange.of("6.0.0", "6.0.28"),
-                  VersionRange.of("5.0.0", "5.0.33"),
-                  VersionRange.of("4.4.4", "4.4.30"),
+                  VersionRange.of("6.0.0", "6.0.30"),
+                  VersionRange.of("5.0.0", "5.0.35"),
+                  VersionRange.of("4.4.4", "4.4.32"),
                   VersionRange.of("4.2.13", "4.2.25"))
         ))
         .finder(UrlTemplatePackageFinder.builder()
@@ -298,6 +343,9 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.ARM, AmazonVersion.AmazonLinux2)
             .andThen(
                 DistributionMatch.any(
+                  ToolVersionRange.of("100.20.0", "100.20.1"),
+                  ToolVersionRange.of("100.19.0", "100.19.1"),
+                  ToolVersionRange.of("100.18.0"),
                   ToolVersionRange.of("100.17.0"),
                   ToolVersionRange.of("100.16.0", "100.16.1"),
                   ToolVersionRange.of("100.15.0"),
@@ -359,14 +407,19 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux2)
             .andThen(
                 DistributionMatch.any(
-                  VersionRange.of("7.0.34"),
+                  VersionRange.of("7.0.50"),
+                  VersionRange.of("7.0.48"),
+                  VersionRange.of("7.0.45"),
+                  VersionRange.of("7.0.43"),
+                  VersionRange.of("7.0.39", "7.0.41"),
+                  VersionRange.of("7.0.34", "7.0.37"),
                   VersionRange.of("7.0.28", "7.0.32"),
                   VersionRange.of("7.0.14", "7.0.26"),
                   VersionRange.of("7.0.11", "7.0.12"),
                   VersionRange.of("7.0.0", "7.0.9"),
-                  VersionRange.of("6.0.0", "6.0.28"),
-                  VersionRange.of("5.0.0", "5.0.33"),
-                  VersionRange.of("4.4.0", "4.4.30"),
+                  VersionRange.of("6.0.0", "6.0.30"),
+                  VersionRange.of("5.0.0", "5.0.35"),
+                  VersionRange.of("4.4.0", "4.4.32"),
                   VersionRange.of("4.2.5", "4.2.25"),
                   VersionRange.of("4.2.0", "4.2.3"),
                   VersionRange.of("4.0.0", "4.0.28"),
@@ -384,6 +437,9 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux2)
             .andThen(
                 DistributionMatch.any(
+                  ToolVersionRange.of("100.20.0", "100.20.1"),
+                  ToolVersionRange.of("100.19.0", "100.19.1"),
+                  ToolVersionRange.of("100.18.0"),
                   ToolVersionRange.of("100.17.0"),
                   ToolVersionRange.of("100.16.0", "100.16.1"),
                   ToolVersionRange.of("100.15.0"),
@@ -433,8 +489,8 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux)
             .andThen(
                 DistributionMatch.any(
-                  VersionRange.of("5.0.0", "5.0.33"),
-                  VersionRange.of("4.4.0", "4.4.30"),
+                  VersionRange.of("5.0.0", "5.0.35"),
+                  VersionRange.of("4.4.0", "4.4.32"),
                   VersionRange.of("4.2.5", "4.2.25"),
                   VersionRange.of("4.2.0", "4.2.3"),
                   VersionRange.of("4.0.0", "4.0.28"),
@@ -456,6 +512,8 @@ public class AmazonPackageFinder extends AbstractPackageFinder implements HasLab
         .match(match(CommonOS.Linux, BitSize.B64, CPUType.X86, AmazonVersion.AmazonLinux)
             .andThen(
                 DistributionMatch.any(
+                  ToolVersionRange.of("100.19.0", "100.19.1"),
+                  ToolVersionRange.of("100.18.0"),
                   ToolVersionRange.of("100.17.0"),
                   ToolVersionRange.of("100.16.0", "100.16.1"),
                   ToolVersionRange.of("100.15.0"),

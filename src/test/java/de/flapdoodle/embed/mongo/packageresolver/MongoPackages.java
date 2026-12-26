@@ -142,7 +142,10 @@ public abstract class MongoPackages {
 			Pair.of("versions/react/mongo-db-versions-2026-01-09-dev.html", true),
 			Pair.of("versions/react/mongo-db-versions-2026-06-03.html", false),
 			Pair.of("versions/react/mongo-db-versions-2026-06-03-archive.html", false),
-			Pair.of("versions/react/mongo-db-versions-2026-06-03-dev.html", true)
+			Pair.of("versions/react/mongo-db-versions-2026-06-03-dev.html", true),
+			Pair.of("versions/react/mongo-db-versions-2026-12-25.html", false),
+			Pair.of("versions/react/mongo-db-versions-2026-12-25-archive.html", false),
+			Pair.of("versions/react/mongo-db-versions-2026-12-25-dev.html", true)
 		);
 
 		return resources;
@@ -189,7 +192,8 @@ public abstract class MongoPackages {
 			Pair.of("versions/react/mongotools-versions-2025-07-30.html", false),
 			Pair.of("versions/react/mongotools-versions-2025-12-13.html", false),
 			Pair.of("versions/react/mongotools-versions-2026-01-09.html", false),
-			Pair.of("versions/react/mongotools-versions-2026-06-03.html", false)
+			Pair.of("versions/react/mongotools-versions-2026-06-03.html", false),
+			Pair.of("versions/react/mongotools-versions-2026-12-25.html", false)
 		);
 
 		return resources;

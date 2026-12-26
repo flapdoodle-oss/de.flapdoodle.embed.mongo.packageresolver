@@ -39,13 +39,43 @@ import java.util.Optional;
 */
 class UbuntuPackageFinderTest {
 	@ParameterizedTest
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4" })
+	public void Ubuntu_26_04Arm(String version) {
+		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_26_04), version)
+			.resolvesTo("/linux/mongodb-linux-aarch64-ubuntu2604-{}.tgz");
+	}
+
+
+	@ParameterizedTest
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0" })
+	public void Ubuntu_26_04ArmTools(String version) {
+		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_26_04), version)
+			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2604-arm64-{}.tgz");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4" })
+	public void Ubuntu_26_04(String version) {
+		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_26_04), version)
+			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2604-{}.tgz");
+	}
+
+
+	@ParameterizedTest
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0" })
+	public void Ubuntu_26_04Tools(String version) {
+		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_26_04), version)
+			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2604-x86_64-{}.tgz");
+	}
+
+	@ParameterizedTest
 	@ValueSource(strings = { "8.2.0-rc0", "8.1.0 -> 8.1.2", "8.0.10-rc0", "8.0.6-rc2" })
 	public void Ubuntu_24_04ArmDev(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_24_04), version)
 			.resolveDevPackageTo("/linux/mongodb-linux-aarch64-ubuntu2404-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1" })
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4", "9.0.2", "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1" })
 	public void Ubuntu_24_04Arm(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_24_04), version)
 			.resolvesTo("/linux/mongodb-linux-aarch64-ubuntu2404-{}.tgz");
@@ -53,7 +83,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0" })
 	public void Ubuntu_24_04ArmTools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_24_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2404-arm64-{}.tgz");
@@ -66,7 +96,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-x86_64-ubuntu2404-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1" })
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4", "9.0.2", "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1" })
 	public void Ubuntu_24_04(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_24_04), version)
 			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2404-{}.tgz");
@@ -74,7 +104,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0" })
 	public void Ubuntu_24_04Tools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_24_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2404-x86_64-{}.tgz");
@@ -87,7 +117,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-aarch64-ubuntu2204-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.34", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.4 -> 6.0.28" })
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4", "9.0.2", "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.50", "7.0.48", "7.0.45", "7.0.43", "7.0.39 -> 7.0.41", "7.0.34 -> 7.0.37", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.4 -> 6.0.30" })
 	public void Ubuntu_22_04Arm(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_22_04), version)
 			.resolvesTo("/linux/mongodb-linux-aarch64-ubuntu2204-{}.tgz");
@@ -95,7 +125,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.4" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.4" })
 	public void Ubuntu_22_04ArmTools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_22_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2204-arm64-{}.tgz");
@@ -108,7 +138,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-x86_64-ubuntu2204-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.34", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.4 -> 6.0.28" })
+	@ValueSource(strings = { "9.0.7 -> 9.0.9", "9.0.4", "9.0.2", "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.50", "7.0.48", "7.0.45", "7.0.43", "7.0.39 -> 7.0.41", "7.0.34 -> 7.0.37", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.4 -> 6.0.30" })
 	public void Ubuntu_22_04(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_22_04), version)
 			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2204-{}.tgz");
@@ -116,7 +146,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.4" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.4" })
 	public void Ubuntu_22_04Tools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_22_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2204-x86_64-{}.tgz");
@@ -129,7 +159,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-aarch64-ubuntu2004-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.34", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.0 -> 6.0.28", "5.0.0 -> 5.0.33", "4.4.0 -> 4.4.30" })
+	@ValueSource(strings = { "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.50", "7.0.48", "7.0.45", "7.0.43", "7.0.39 -> 7.0.41", "7.0.34 -> 7.0.37", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.0 -> 6.0.30", "5.0.0 -> 5.0.35", "4.4.0 -> 4.4.32" })
 	public void Ubuntu_20_04Arm(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_20_04), version)
 			.resolvesTo("/linux/mongodb-linux-aarch64-ubuntu2004-{}.tgz");
@@ -137,7 +167,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1" })
 	public void Ubuntu_20_04ArmTools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_20_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2004-arm64-{}.tgz");
@@ -150,7 +180,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-x86_64-ubuntu2004-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "8.3.0 -> 8.3.2", "8.2.9", "8.2.0 -> 8.2.7", "8.0.23", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.34", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.0 -> 6.0.28", "5.0.0 -> 5.0.33", "4.4.0 -> 4.4.30" })
+	@ValueSource(strings = { "8.3.16 -> 8.3.18", "8.3.13", "8.3.11", "8.3.7 -> 8.3.9", "8.3.0 -> 8.3.4", "8.2.9 -> 8.2.12", "8.2.0 -> 8.2.7", "8.0.40", "8.0.37 -> 8.0.38", "8.0.34", "8.0.32", "8.0.28 -> 8.0.30", "8.0.23 -> 8.0.26", "8.0.3 -> 8.0.21", "8.0.0 -> 8.0.1", "7.0.50", "7.0.48", "7.0.45", "7.0.43", "7.0.39 -> 7.0.41", "7.0.34 -> 7.0.37", "7.0.28 -> 7.0.32", "7.0.14 -> 7.0.26", "7.0.11 -> 7.0.12", "7.0.0 -> 7.0.9", "6.0.0 -> 6.0.30", "5.0.0 -> 5.0.35", "4.4.0 -> 4.4.32" })
 	public void Ubuntu_20_04(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_20_04), version)
 			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu2004-{}.tgz");
@@ -158,7 +188,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1" })
 	public void Ubuntu_20_04Tools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_20_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu2004-x86_64-{}.tgz");
@@ -171,7 +201,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-aarch64-ubuntu1804-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "6.0.0 -> 6.0.28", "5.0.0 -> 5.0.33", "4.4.0 -> 4.4.30", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3" })
+	@ValueSource(strings = { "6.0.0 -> 6.0.30", "5.0.0 -> 5.0.35", "4.4.0 -> 4.4.32", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3" })
 	public void Ubuntu_18_04Arm(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_18_04), version)
 			.resolvesTo("/linux/mongodb-linux-aarch64-ubuntu1804-{}.tgz");
@@ -179,7 +209,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
 	public void Ubuntu_18_04ArmTools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_18_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu1804-arm64-{}.tgz");
@@ -192,7 +222,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-x86_64-ubuntu1804-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "6.0.0 -> 6.0.28", "5.0.0 -> 5.0.33", "4.4.0 -> 4.4.30", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3", "4.0.1 -> 4.0.28", "3.6.20 -> 3.6.23" })
+	@ValueSource(strings = { "6.0.0 -> 6.0.30", "5.0.0 -> 5.0.35", "4.4.0 -> 4.4.32", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3", "4.0.1 -> 4.0.28", "3.6.20 -> 3.6.23" })
 	public void Ubuntu_18_04(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_18_04), version)
 			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu1804-{}.tgz");
@@ -200,7 +230,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
 	public void Ubuntu_18_04Tools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_18_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu1804-x86_64-{}.tgz");
@@ -215,7 +245,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
 	public void Ubuntu_16_04ArmTools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.ARM_64, UbuntuVersion.Ubuntu_16_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu1604-arm64-{}.tgz");
@@ -228,7 +258,7 @@ class UbuntuPackageFinderTest {
 			.resolveDevPackageTo("/linux/mongodb-linux-x86_64-ubuntu1604-{}.tgz");
 	}
 	@ParameterizedTest
-	@ValueSource(strings = { "4.4.0 -> 4.4.30", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3", "4.0.0 -> 4.0.28", "3.6.0 -> 3.6.23", "3.4.9 -> 3.4.24", "3.4.0 -> 3.4.7", "3.2.7 -> 3.2.22" })
+	@ValueSource(strings = { "4.4.0 -> 4.4.32", "4.2.5 -> 4.2.25", "4.2.0 -> 4.2.3", "4.0.0 -> 4.0.28", "3.6.0 -> 3.6.23", "3.4.9 -> 3.4.24", "3.4.0 -> 3.4.7", "3.2.7 -> 3.2.22" })
 	public void Ubuntu_16_04(String version) {
 		assertThat(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_16_04), version)
 			.resolvesTo("/linux/mongodb-linux-x86_64-ubuntu1604-{}.tgz");
@@ -236,7 +266,7 @@ class UbuntuPackageFinderTest {
 
 
 	@ParameterizedTest
-	@ValueSource(strings = { "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
+	@ValueSource(strings = { "100.20.0 -> 100.20.1", "100.19.0 -> 100.19.1", "100.18.0", "100.17.0", "100.16.0 -> 100.16.1", "100.15.0", "100.14.0 -> 100.14.1", "100.13.0", "100.12.0 -> 100.12.2", "100.11.0", "100.10.0", "100.9.0 -> 100.9.5", "100.8.0", "100.7.0 -> 100.7.5", "100.6.0 -> 100.6.1", "100.5.0 -> 100.5.4", "100.4.0 -> 100.4.1", "100.3.0 -> 100.3.1", "100.2.0 -> 100.2.1", "100.1.0 -> 100.1.1", "100.0.0 -> 100.0.2", "99.0.0" })
 	public void Ubuntu_16_04Tools(String version) {
 		assertThatTools(withPlatform(CommonOS.Linux, CommonArchitecture.X86_64, UbuntuVersion.Ubuntu_16_04), version)
 			.resolvesTo("/tools/db/mongodb-database-tools-ubuntu1604-x86_64-{}.tgz");
